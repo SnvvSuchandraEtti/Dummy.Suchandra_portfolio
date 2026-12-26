@@ -3,7 +3,7 @@ import { LucideIcon } from 'lucide-react';
 export interface ProjectStats {
   label: string;
   value: string;
-  icon: string; // Name of the Lucide icon to render dynamically
+  icon: string;
 }
 
 export interface Project {
@@ -13,13 +13,12 @@ export interface Project {
   description: string;
   fullDescription: string;
   technologies: string[];
-  imageUrl: string;
+  accentColor: string;
   demoUrl?: string;
   repoUrl?: string;
   date: string;
   stats?: ProjectStats[];
   features?: string[];
-  challenges?: string[];
 }
 
 export interface Experience {
@@ -30,15 +29,15 @@ export interface Experience {
   description: string;
   mentor?: string;
   skills: string[];
-  logo?: string;
 }
+
+export type SkillCategory = 'Languages' | 'Frameworks' | 'Cloud/DB' | 'Fundamentals' | 'Tools';
 
 export interface Skill {
   name: string;
   icon: LucideIcon;
-  category: 'Languages' | 'Frameworks' | 'Cloud/DB' | 'Tools';
-  proficiency: number;
-  color: string; // Brand color hex
+  category: SkillCategory;
+  color: string;
 }
 
 export interface Certificate {
@@ -46,8 +45,7 @@ export interface Certificate {
   title: string;
   issuer: string;
   date: string;
-  imageUrl: string;
-  pdfUrl?: string;
+  note: string;
 }
 
 export interface ChatMessage {
@@ -55,5 +53,4 @@ export interface ChatMessage {
   role: 'user' | 'model';
   text: string;
   timestamp: Date;
-  isThinking?: boolean;
 }

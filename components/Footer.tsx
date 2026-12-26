@@ -1,55 +1,60 @@
 import React from 'react';
+import { Github, Linkedin, Twitter, Mail, MapPin } from 'lucide-react';
 import { personalData } from '../constants';
-import { Github, Linkedin, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-surface border-t border-white/5 pt-16 pb-8">
-      <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
-          {/* Brand */}
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold text-white">Suchandra Etti</h3>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Building the future with code and AI. Let's create something amazing together.
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <h3 style={{ margin: '0 0 8px', fontSize: '1.15rem' }}>{personalData.name}</h3>
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)', maxWidth: '42ch' }}>
+              Alternative React &amp; Vite portfolio prototype. For the current public site, visit{' '}
+              <a
+                href={personalData.livePortfolioUrl}
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: 'var(--accent)', textDecoration: 'underline' }}
+              >
+                suchandra.pages.dev
+              </a>.
             </p>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-white">Contact</h4>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-primary" /> {personalData.email}
+          <div>
+            <h4 style={{ margin: '0 0 10px', fontSize: '0.92rem' }}>Contact</h4>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '8px', fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Mail size={15} color="#c8f169" aria-hidden="true" />
+                <a href={`mailto:${personalData.email}`}>{personalData.email}</a>
               </li>
-              <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-primary" /> {personalData.phone}
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-primary" /> {personalData.location}
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <MapPin size={15} color="#c8f169" aria-hidden="true" />
+                <span>{personalData.location}</span>
               </li>
             </ul>
           </div>
 
-          {/* Social Links */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-white">Connect</h4>
-            <div className="flex gap-4">
-              <a href={personalData.socials.github} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
-                <Github className="w-5 h-5" />
+          <div>
+            <h4 style={{ margin: '0 0 6px', fontSize: '0.92rem' }}>Connect</h4>
+            <div className="icon-row">
+              <a href={personalData.socials.github} target="_blank" rel="noreferrer" className="icon-btn" aria-label="GitHub">
+                <Github size={17} />
               </a>
-              <a href={personalData.socials.linkedin} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary hover:text-white transition-all">
-                <Linkedin className="w-5 h-5" />
+              <a href={personalData.socials.linkedin} target="_blank" rel="noreferrer" className="icon-btn" aria-label="LinkedIn">
+                <Linkedin size={17} />
               </a>
-              <a href={personalData.socials.twitter} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent hover:text-white transition-all">
-                <Twitter className="w-5 h-5" />
+              <a href={personalData.socials.twitter} target="_blank" rel="noreferrer" className="icon-btn" aria-label="Twitter">
+                <Twitter size={17} />
               </a>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-white/5 pt-8 text-center text-sm text-gray-500">
-          <p>© {new Date().getFullYear()} Suchandra Etti. Built with React, Tailwind & Gemini AI.</p>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} {personalData.name} · Prototype archive</span>
+          <span>Offline Q&amp;A guide — no API keys exposed in the browser</span>
         </div>
       </div>
     </footer>

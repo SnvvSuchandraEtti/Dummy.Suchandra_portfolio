@@ -9,8 +9,7 @@ import { ProjectDetails } from './pages/ProjectDetails';
 import { Skills } from './pages/Skills';
 import { Experience } from './pages/Experience';
 
-// Scroll to top on route change
-const ScrollToTop = () => {
+const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -22,19 +21,18 @@ const App: React.FC = () => {
   return (
     <Router>
       <ScrollToTop />
-      <div className="bg-background min-h-screen text-gray-200 selection:bg-primary selection:text-white flex flex-col">
+      <div className="app-shell">
         <Navbar />
-        
-        <main className="flex-grow">
+        <main className="main-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetails />} />
             <Route path="/skills" element={<Skills />} />
             <Route path="/experience" element={<Experience />} />
+            <Route path="*" element={<Home />} />
           </Routes>
         </main>
-
         <Footer />
         <ChatWidget />
       </div>
