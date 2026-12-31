@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="screenshots/hero-banner.svg" alt="Portfolio Prototype (React 19 Offline)" width="100%" />
+</p>
+
 # Suchandra Etti — Portfolio Prototype (`Dummy.Suchandra_portfolio`)
 
 An alternative React 19 & Vite 6 portfolio prototype with project filtering, case-study pages, a skills/experience timeline, certificate summaries, and an offline local Q&A guide.
